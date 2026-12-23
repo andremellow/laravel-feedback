@@ -50,7 +50,7 @@ Só servidor, em `apps/api`. Tabela completa em [plan.md](plan.md), "Integraçã
 Atenção:
 
 - O pacote ainda não está no GitHub. Para desenvolver, usar no `composer.json` um repositório `path` com `"options": {"symlink": false}`; com link simbólico o CSS do painel não compila (ver README, passo 4).
-- Esse caminho local não existe no CI nem em produção. A integração pode começar, mas **não pode ser publicada antes do T063** e de uma credencial de leitura do repositório no ambiente de build.
+- Esse caminho local não existe no CI nem em produção. A integração pode começar, mas **não pode ser publicada antes do T063**, quando o pacote estiver no GitHub público (sem credencial de leitura no ambiente de build).
 - `apps/api` já tem Laravel 13 e `resend/resend-php`; Livewire e Flux entram junto com o pacote.
 
 ## 4. Ativação (cada item pede aprovação do André)

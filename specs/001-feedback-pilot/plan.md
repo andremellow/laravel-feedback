@@ -126,7 +126,7 @@ Um token só vale enquanto quem o emitiu continuar sendo admin (conferido com `a
 
 **Obrigatório**
 
-1. **Instalar:** `composer require andremellow/laravel-feedback`. Repositório privado: entrada no `composer.json` e credencial onde o app é montado. Livewire, Flux grátis e `laravel/mcp` vêm junto.
+1. **Instalar:** `composer require andremellow/laravel-feedback`. Repositório público no GitHub: entrada no `composer.json`, sem credencial de leitura onde o app é montado. Livewire, Flux grátis e `laravel/mcp` vêm junto.
 2. **Classe do provider:** segue `AudienceProvider` e declara os grupos, com descrição. O app precisa já guardar os dados de atividade que a regra usa.
 3. **Config:** publicar `config/feedback.php`, apontar `audience_provider`, definir `admin_gate` (o app precisa de login web e de admin; sem Gate, tudo é negado), conferir `admin_guard` (padrão `web`; trocar se o admin usa outro login, junto com `panel.middleware`), `from` e `reply_domain`. No ambiente: chaves de envio e de leitura do Resend, segredo do webhook, `hash_key` e `unsubscribe_key`.
 4. **CSS do painel** (**pendente: a escolha final é de André**): o pacote não entrega CSS pronto (`dist/`), por causa do conteúdo do Flux. O app compila o CSS com Tailwind, incluindo `@source` para as views do pacote (`vendor/andremellow/laravel-feedback/resources/views`). Pode ser um arquivo só do painel, informado em `panel.stylesheet`, sem mexer no CSS do resto do app.

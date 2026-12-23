@@ -27,10 +27,10 @@ This version sends email only. The specs live in `specs/001-feedback-pilot` (in 
 
 ### 1. Require it
 
-The repository is private: the build needs a credential that can read it.
+The repository is public, so the build needs no credential to read it.
 
 ```bash
-composer config repositories.laravel-feedback vcs git@github.com:andremellow/laravel-feedback.git
+composer config repositories.laravel-feedback vcs https://github.com/andremellow/laravel-feedback.git
 composer require andremellow/laravel-feedback
 php artisan vendor:publish --tag=feedback-config
 php artisan migrate
