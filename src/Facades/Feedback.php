@@ -1,0 +1,18 @@
+<?php
+
+namespace Andremellow\Feedback\Facades;
+
+use Illuminate\Support\Facades\Facade;
+
+/**
+ * @method static void forget(int|string $subjectId)
+ *
+ * @see \Andremellow\Feedback\Feedback
+ */
+class Feedback extends Facade
+{
+    protected static function getFacadeAccessor(): string
+    {
+        return \Andremellow\Feedback\Feedback::class;
+    }
+}

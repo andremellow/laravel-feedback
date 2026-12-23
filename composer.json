@@ -1,0 +1,59 @@
+{
+    "name": "andremellow/laravel-feedback",
+    "description": "Ask people for feedback by email, keep the conversation and reply with human approval.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
+        "laravel/mcp": "^1.3",
+        "livewire/flux": "^2.14",
+        "livewire/livewire": "^4.3",
+        "resend/resend-php": "^1.19",
+        "symfony/polyfill-intl-normalizer": "^1.30"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.25",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Andremellow\\Feedback\\": "src/",
+            "Andremellow\\Feedback\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Andremellow\\Feedback\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Factories\\": "workbench/database/factories/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Andremellow\\Feedback\\FeedbackServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "lint": "pint",
+        "test": "pest --configuration=phpunit.xml",
+        "test:pgsql": "pest --configuration=phpunit.pgsql.xml",
+        "ci": [
+            "pint --test",
+            "@test",
+            "@test:pgsql"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

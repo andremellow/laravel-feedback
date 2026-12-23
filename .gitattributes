@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+/.specify export-ignore
+/specs export-ignore
+/tests export-ignore
+/workbench export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/AGENTS.md export-ignore
+/composer.lock export-ignore
+/phpunit.xml export-ignore
+/phpunit.pgsql.xml export-ignore
+/pint.json export-ignore
