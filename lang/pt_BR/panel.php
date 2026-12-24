@@ -9,6 +9,7 @@ return [
         'conversations' => 'Conversas',
         'approvals' => 'Aprovações',
         'templates' => 'Textos',
+        'security' => 'Segurança',
     ],
     'pagination' => [
         'label' => 'Paginação',
@@ -273,5 +274,21 @@ return [
         'monthly_quota_exceeded' => 'a cota mensal do provedor acabou',
         'rejected' => 'o texto foi recusado',
         'closed' => 'a conversa foi encerrada',
+    ],
+    'security' => [
+        'title' => 'Segurança',
+        'iphone' => 'Seu iPhone',
+        'iphone_text' => 'Publicar um texto e ligar o envio esperam sua aprovação neste iPhone, no app odkey. Vincule logo depois de entrar.',
+    ],
+    'odkey' => [
+        'waiting' => 'Aprove no seu iPhone',
+        'waiting_text' => 'Abra o pedido do odkey no iPhone. Isto roda assim que você aprovar.',
+        'cancel' => 'Cancelar',
+        'denied' => 'Não aprovado no iPhone. Nada mudou.',
+        'expired' => 'A aprovação expirou. Nada mudou: tente de novo.',
+        'no_device' => 'Vincule seu iPhone primeiro: esta ação precisa da aprovação dele.',
+        'publish' => 'Publicar o texto ":key" (:locale)',
+        'sending_on' => 'Ligar o envio dos e-mails de feedback',
+        'sending_off' => 'Desligar o envio dos e-mails de feedback',
     ],
 ];

@@ -23,6 +23,7 @@ use Andremellow\Feedback\Livewire\Approvals;
 use Andremellow\Feedback\Livewire\ConversationPage;
 use Andremellow\Feedback\Livewire\Conversations;
 use Andremellow\Feedback\Livewire\Overview;
+use Andremellow\Feedback\Livewire\Security;
 use Andremellow\Feedback\Livewire\TemplateEditor;
 use Andremellow\Feedback\Livewire\Templates;
 use Andremellow\Feedback\Models\AccessToken;
@@ -131,7 +132,7 @@ class FeedbackServiceProvider extends ServiceProvider
             return;
         }
 
-        foreach (['overview' => Overview::class, 'templates' => Templates::class, 'template-editor' => TemplateEditor::class, 'approvals' => Approvals::class, 'conversations' => Conversations::class, 'conversation' => ConversationPage::class] as $name => $component) {
+        foreach (['overview' => Overview::class, 'templates' => Templates::class, 'template-editor' => TemplateEditor::class, 'approvals' => Approvals::class, 'conversations' => Conversations::class, 'conversation' => ConversationPage::class, 'security' => Security::class] as $name => $component) {
             Livewire::component("feedback.{$name}", $component);
         }
 

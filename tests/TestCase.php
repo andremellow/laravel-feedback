@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Http;
 use Laravel\Mcp\Server\McpServiceProvider;
 use Livewire\LivewireServiceProvider;
+use Odkey\Laravel\OdkeyServiceProvider;
 use Orchestra\Testbench\TestCase as Testbench;
 use Workbench\App\Audience\TenGroupsAudience;
 use Workbench\App\Models\User;
@@ -35,7 +36,7 @@ abstract class TestCase extends Testbench
      */
     protected function getPackageProviders($app): array
     {
-        return [LivewireServiceProvider::class, McpServiceProvider::class, FeedbackServiceProvider::class];
+        return [LivewireServiceProvider::class, McpServiceProvider::class, OdkeyServiceProvider::class, FeedbackServiceProvider::class];
     }
 
     /** @param  Application  $app */

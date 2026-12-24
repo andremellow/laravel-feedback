@@ -19,12 +19,19 @@ final readonly class PanelNavigation
             return [];
         }
 
-        return [
+        $items = [
             $this->item('overview', 'feedback.panel.overview', 'feedback.panel.overview'),
             $this->item('conversations', 'feedback.panel.conversations', 'feedback.panel.conversation*'),
             $this->item('approvals', 'feedback.panel.approvals', 'feedback.panel.approvals'),
             $this->item('templates', 'feedback.panel.templates', 'feedback.panel.template*'),
         ];
+
+        // Linking the iPhone (odkey): only when on and the app doesn't show it already.
+        if ($this->config->get('feedback.odkey.enabled') && $this->config->get('feedback.odkey.pairing_ui')) {
+            $items[] = $this->item('security', 'feedback.panel.security', 'feedback.panel.security');
+        }
+
+        return $items;
     }
 
     public function embedded(): bool

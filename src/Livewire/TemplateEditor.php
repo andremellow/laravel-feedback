@@ -7,8 +7,10 @@ use Andremellow\Feedback\Actions\SaveTemplateDraft;
 use Andremellow\Feedback\Actions\SendTemplateTest;
 use Andremellow\Feedback\Enums\FeedbackAbility;
 use Andremellow\Feedback\Enums\SendOutcome;
+use Andremellow\Feedback\Livewire\Concerns\WaitsForOdkey;
 use Andremellow\Feedback\Livewire\Forms\TemplateForm;
 use Andremellow\Feedback\Models\TemplateVersion;
+use Andremellow\Feedback\Services\OdkeyService;
 use Andremellow\Feedback\Services\TemplateService;
 use Andremellow\Feedback\Support\PanelLabel;
 use Andremellow\Feedback\Support\TemplateText;
@@ -20,6 +22,8 @@ use Livewire\Attributes\Locked;
 
 final class TemplateEditor extends PanelComponent
 {
+    use WaitsForOdkey;
+
     #[Locked]
     public ?int $templateId = null;
 
@@ -62,8 +66,24 @@ final class TemplateEditor extends PanelComponent
             : __('feedback::panel.templates.test_failed', ['reason' => PanelLabel::code($result->code)]));
     }
 
-    public function publish(TemplateService $templates, SaveTemplateDraft $save, PublishTemplate $publish): void
+    /** People get this text from now on, so the administrator's iPhone approves exactly this one. */
+    public function publish(TemplateService $templates, SaveTemplateDraft $save, PublishTemplate $publish, OdkeyService $odkey): void
     {
+        $this->form->validate();
+        $template = $this->templateId === null ? null : $templates->find($this->templateId);
+        $key = $template->key ?? $this->form->key;
+        $locale = $template->locale ?? $this->form->locale;
+
+        $payload = [
+            'key' => $key,
+            'locale' => $locale,
+            'subject' => trim($this->form->subject),
+            'body' => hash('sha256', trim($this->form->body)),
+        ];
+        if (! $this->approved($odkey, 'template.publish', $payload, __('feedback::panel.odkey.publish', ['key' => $key, 'locale' => $locale]), 'publish')) {
+            return;
+        }
+
         $this->finish($publish->handle($this->stored($templates, $save)->id), __('feedback::panel.templates.published_now'));
     }
 
