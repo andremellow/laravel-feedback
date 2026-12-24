@@ -1,11 +1,1 @@
-/* Entry for the build of the app: Tailwind 4 and Flux from the vendor folder. The package ships no built file. */
-@import 'tailwindcss' source(none);
-@import '../../../../livewire/flux/dist/flux.css';
-
-@source '../views';
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-    --font-sans: ui-sans-serif, system-ui, sans-serif;
-}
+/* The panel no longer needs a Tailwind or Flux build. The default look is panel-default.css, served by the package. */

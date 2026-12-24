@@ -10,6 +10,11 @@ return [
         'approvals' => 'Aprovações',
         'templates' => 'Textos',
     ],
+    'pagination' => [
+        'label' => 'Paginação',
+        'previous' => 'Anterior',
+        'next' => 'Próxima',
+    ],
     'sending' => [
         'title' => 'Envio',
         'on' => 'Ligado',

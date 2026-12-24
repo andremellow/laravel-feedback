@@ -1,32 +1,33 @@
-<div class="space-y-6">
+<div class="feedback-panel">
     @include('feedback::panel.header')
 
     @foreach ($without as $group)
-        <flux:callout variant="warning" icon="exclamation-triangle" :heading="__('feedback::panel.templates.missing', ['group' => $group->label])">
-            <flux:callout.text><flux:callout.link :href="route('feedback.panel.templates.new', ['key' => $group->templateKey])">{{ __('feedback::panel.templates.write', ['key' => $group->templateKey]) }}</flux:callout.link></flux:callout.text>
-        </flux:callout>
+        <div class="feedback-notice" role="status">
+            <strong>{{ __('feedback::panel.templates.missing', ['group' => $group->label]) }}</strong>
+            <p><a href="{{ route('feedback.panel.templates.new', ['key' => $group->templateKey]) }}">{{ __('feedback::panel.templates.write', ['key' => $group->templateKey]) }}</a></p>
+        </div>
     @endforeach
 
-    <flux:button :href="route('feedback.panel.templates.new')" icon="plus">{{ __('feedback::panel.templates.new') }}</flux:button>
+    <p><a class="feedback-button feedback-primary" href="{{ route('feedback.panel.templates.new') }}">{{ __('feedback::panel.templates.new') }}</a></p>
 
-    <ul class="divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-white/10 dark:border-white/10">
+    <ul class="feedback-list">
         @forelse ($templates as $template)
             <li>
-                <a href="{{ route('feedback.panel.template', ['template' => $template->id]) }}" class="block space-y-1 p-4 hover:bg-zinc-50 dark:hover:bg-white/5">
-                    <span class="flex flex-wrap items-center gap-2">
-                        <span class="font-medium">{{ $template->key }}</span>
-                        <flux:badge size="sm">{{ $template->locale }}</flux:badge>
-                        @if ($template->publishedVersion)<flux:badge size="sm" color="green">{{ __('feedback::panel.templates.in_use', ['version' => $template->publishedVersion->version]) }}</flux:badge>@endif
-                        @if ($template->draftVersion)<flux:badge size="sm" color="yellow">{{ __('feedback::panel.templates.draft') }}</flux:badge>@endif
+                <a href="{{ route('feedback.panel.template', ['template' => $template->id]) }}">
+                    <span class="feedback-row">
+                        <span>{{ $template->key }}</span>
+                        <span class="feedback-badge">{{ $template->locale }}</span>
+                        @if ($template->publishedVersion)<span class="feedback-badge feedback-ok">{{ __('feedback::panel.templates.in_use', ['version' => $template->publishedVersion->version]) }}</span>@endif
+                        @if ($template->draftVersion)<span class="feedback-badge feedback-warn">{{ __('feedback::panel.templates.draft') }}</span>@endif
                     </span>
-                    <span class="block text-sm text-zinc-500 dark:text-zinc-300">{{ ($template->draftVersion ?? $template->publishedVersion)?->subject ?: __('feedback::panel.templates.no_subject') }}</span>
-                    @if ($template->purpose)<span class="block text-sm text-zinc-500 dark:text-zinc-300">{{ $template->purpose }}</span>@endif
+                    <span class="feedback-muted">{{ ($template->draftVersion ?? $template->publishedVersion)?->subject ?: __('feedback::panel.templates.no_subject') }}</span>
+                    @if ($template->purpose)<span class="feedback-muted">{{ $template->purpose }}</span>@endif
                 </a>
             </li>
         @empty
-            <li class="p-4 text-sm">{{ __('feedback::panel.templates.none') }}</li>
+            <li class="feedback-muted">{{ __('feedback::panel.templates.none') }}</li>
         @endforelse
     </ul>
 
-    @if ($templates->hasPages())<flux:pagination :paginator="$templates" />@endif
+    @include('feedback::panel.pagination', ['paginator' => $templates])
 </div>

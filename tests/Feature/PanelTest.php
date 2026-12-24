@@ -195,15 +195,21 @@ it('answers 404 to what does not exist', function (string $path) {
 it('uses the stylesheet and the layout of the app', function () {
     $this->actingAs(administrator());
     config(['feedback.panel.stylesheet' => '/build/feedback.css']);
-    $this->get('/feedback')->assertSee('<link rel="stylesheet" href="/build/feedback.css">', false);
+    $this->get('/feedback')->assertSee('href="/build/feedback.css"', false)
+        ->assertDontSee(route('feedback.assets.panel'), false);
 
     $this->withoutVite();
     config(['feedback.panel.stylesheet' => 'resources/css/feedback.css']);
     $this->get('/feedback')->assertOk()->assertDontSee('<link rel="stylesheet" href="resources', false);
 
     app('view')->addNamespace('own', __DIR__.'/../Fixtures/views');
-    config(['feedback.panel.layout' => 'own::layout']);
-    $this->get('/feedback')->assertOk()->assertSee('<title>Layout of the app: Overview</title>', false)->assertSee('Sending');
+    config(['feedback.panel.layout' => 'own::layout', 'feedback.panel.stylesheet' => null]);
+    $this->get('/feedback')->assertOk()
+        ->assertSee('<title>Layout of the app: Overview</title>', false)
+        ->assertSee('host-shell', false)
+        ->assertSee('/host-app.css', false)
+        ->assertSee('Sending')
+        ->assertDontSee('feedback-nav', false);
 });
 
 it('keeps who the person is out of the state the browser holds', function () {
@@ -591,5 +597,5 @@ it('finds every word the panel asks for', function () {
     $files = [...glob(__DIR__.'/../../resources/views/{panel,layouts}/*.php', GLOB_BRACE), ...glob(__DIR__.'/../../src/{Livewire,Actions,Support}/*.php', GLOB_BRACE)];
     preg_match_all('/feedback::panel\.([a-z_.]+[a-z_])(?=[\'"])/', implode('', array_map(file_get_contents(...), $files)), $keys);
 
-    expect(array_diff(array_unique($keys[1]), array_keys(words('en')), ['header']))->toBe([])->and(count($keys[1]))->toBeGreaterThan(100);
+    expect(array_diff(array_unique($keys[1]), array_keys(words('en')), ['header', 'error', 'pagination', 'styles']))->toBe([])->and(count($keys[1]))->toBeGreaterThan(100);
 });

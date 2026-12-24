@@ -4,7 +4,6 @@ namespace Andremellow\Feedback\Tests;
 
 use Andremellow\Feedback\FeedbackServiceProvider;
 use Andremellow\Feedback\Tests\Fixtures\OfficeOnly;
-use Flux\FluxServiceProvider;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,7 +35,7 @@ abstract class TestCase extends Testbench
      */
     protected function getPackageProviders($app): array
     {
-        return [LivewireServiceProvider::class, FluxServiceProvider::class, McpServiceProvider::class, FeedbackServiceProvider::class];
+        return [LivewireServiceProvider::class, McpServiceProvider::class, FeedbackServiceProvider::class];
     }
 
     /** @param  Application  $app */

@@ -1,16 +1,16 @@
-<header class="space-y-4">
-    <flux:navbar scrollable class="border-b border-zinc-200 dark:border-white/10" aria-label="{{ __('feedback::panel.title') }}">
-        <flux:navbar.item :href="route('feedback.panel.overview')" :current="request()->routeIs('feedback.panel.overview')">{{ __('feedback::panel.nav.overview') }}</flux:navbar.item>
-        <flux:navbar.item :href="route('feedback.panel.conversations')" :current="request()->routeIs('feedback.panel.conversation*')">{{ __('feedback::panel.nav.conversations') }}</flux:navbar.item>
-        <flux:navbar.item :href="route('feedback.panel.approvals')" :current="request()->routeIs('feedback.panel.approvals')">{{ __('feedback::panel.nav.approvals') }}</flux:navbar.item>
-        <flux:navbar.item :href="route('feedback.panel.templates')" :current="request()->routeIs('feedback.panel.template*')">{{ __('feedback::panel.nav.templates') }}</flux:navbar.item>
-    </flux:navbar>
-
-    <flux:heading size="xl" level="1">{{ $title }}</flux:heading>
+<header class="feedback-header">
+    @unless ($embedded)
+        <nav class="feedback-nav" aria-label="{{ __('feedback::panel.title') }}">
+            @foreach ($panelItems as $item)
+                <a href="{{ $item->url }}" @if ($item->active) aria-current="page" @endif>{{ $item->label }}</a>
+            @endforeach
+        </nav>
+        <h1>{{ $title }}</h1>
+    @endunless
 
     <div aria-live="polite">
         @if ($notice)
-            <flux:callout variant="success" icon="check-circle" :heading="$notice" />
+            <p class="feedback-notice feedback-ok" role="status">{{ $notice }}</p>
         @endif
     </div>
 </header>

@@ -20,10 +20,12 @@ return [
         'enabled' => true,
         'prefix' => 'feedback',
         'middleware' => ['web', 'auth:web'],
-        /* Blade component layout of the app, with the Livewire and Flux scripts. Null uses the layout of the package. */
+        /* Blade component layout of the app. It receives title and the slot. Null uses the layout of the package. Livewire adds its own scripts when the layout leaves them out. */
         'layout' => null,
-        /* Stylesheet built by the app: a URL, a path that starts with /, or a Vite entry. The package ships none: see the README. */
+        /* Host stylesheet that replaces the default look of the package: a URL, a path that starts with /, or a Vite entry. Null uses the default look. */
         'stylesheet' => null,
+        /* Optional overrides, loaded after the stylesheet above. A URL, a path that starts with /, or a Vite entry. Null loads public/css/feedback.css when that file exists. */
+        'override_stylesheet' => null,
     ],
 
     'mcp' => [

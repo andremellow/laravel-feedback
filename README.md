@@ -8,7 +8,7 @@ belongs to each group.
 - **Replies:** arrive by webhook, are filtered, and wait in the panel.
 - **Assistant (MCP):** reads totals or filtered conversations and proposes replies. It never
   sees a list of people, a name or an address, and it cannot approve or send.
-- **Panel:** Livewire and free Flux, in English and Brazilian Portuguese.
+- **Panel:** Livewire, in English and Brazilian Portuguese.
 
 This version sends email only. The specs live in `specs/001-feedback-pilot` (in Portuguese).
 
@@ -123,27 +123,33 @@ In the environment:
 
 `APP_URL` must be the public address of the app. The unsubscribe links are built from it.
 
-### 4. Build the CSS of the panel
+### 4. Show the panel in the app
 
-The package ships no built CSS. With Tailwind 4 and Vite, create `resources/css/feedback.css`:
+The package ships a default look. The host does not create a CSS file.
 
-```css
-@import '../../vendor/andremellow/laravel-feedback/resources/css/panel.css';
+To keep the panel inside the app, set `panel.layout` to a Blade component layout, for example
+`components.layouts.admin`. It receives `title` and the slot. Livewire adds its scripts when the
+layout leaves them out. The screens of the panel then live in the menu of the app:
+
+```blade
+@foreach (\Andremellow\Feedback\Facades\Feedback::panelItems() as $item)
+    <a href="{{ $item->url }}" @if ($item->active) aria-current="page" @endif>{{ $item->label }}</a>
+@endforeach
 ```
 
-Add that file to `input` in `vite.config.js` and set `panel.stylesheet` to `resources/css/feedback.css`.
-`panel.stylesheet` also accepts a URL or a path that starts with `/`.
+Each item has `key`, `label`, `route`, `url` and `active`. Overview, Conversations, Approvals and
+Texts are the four screens. A conversation marks Conversations; a text marks Texts.
 
-- `composer install` must run before the build, because Flux comes from `vendor`.
-- The package must be a real folder in `vendor`, not a symlink: the import of Flux is relative.
+When `panel.layout` is set, the panel uses the CSS already loaded by that layout. The default look
+of the package still loads, with a low weight, so a host that styles `button`, `input` and headings
+keeps its own appearance.
 
-To use the layout of the app instead, set `panel.layout` to a Blade component layout, for example
-`components.layouts.admin`. It receives `title` and the slot, and must load `@livewireStyles`,
-`@livewireScripts` and `@fluxScripts`. Then add the package views to the CSS of the app:
+To replace the default look, set `panel.stylesheet` to a URL, a path that starts with `/`, or a Vite
+entry.
 
-```css
-@source '../../vendor/andremellow/laravel-feedback/resources/views';
-```
+To change only a few rules, create `public/css/feedback.css` with those overrides. The package loads
+that file when it exists. `panel.override_stylesheet` names another file, in the same shapes as
+`panel.stylesheet`.
 
 ### 5. Forget removed accounts
 
@@ -224,7 +230,7 @@ A token is shown once, lasts 30 days and stops when its owner is no longer an ad
 
 ## Good to know
 
-- **Public routes:** the webhook, the unsubscribe page and the MCP answer without a session. Livewire and Flux also register their own (`livewire-*/…`, including file upload and preview, and `flux/*`). The package does not use uploads.
+- **Public routes:** the webhook, the unsubscribe page, the default panel stylesheet and the MCP answer without a session. Livewire also registers its own (`livewire-*/…`, including file upload and preview). The package does not use uploads.
 - **Panel middleware:** whatever is in `panel.middleware` also runs on the later requests of Livewire.
 - **Count of the app's mail:** a message sent inside a transaction that rolls back is not counted. Mail sent without Laravel's mailer, or by another app on the same account, is not counted either.
 - **SQLite with more than one process:** in the connection, set `transaction_mode` to `IMMEDIATE`, `journal_mode` to `wal` and `busy_timeout` to `5000`. With Laravel's defaults, an MCP client that opens two requests at once already fails with "database is locked".

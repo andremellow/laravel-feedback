@@ -1,0 +1,244 @@
+/* Default look of the panel. Host CSS wins on ordinary elements; this file
+   only fills in what a page needs when the host defines nothing. */
+:where(body:has(.feedback-shell)) {
+    margin: 0;
+    background: #fff;
+    color: #18181b;
+    font: 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+:where(.feedback-shell) {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+:where(.feedback-panel) {
+    --feedback-bg: var(--bg, #fff);
+    --feedback-card: var(--card, #fff);
+    --feedback-fill: var(--fill, #f4f4f5);
+    --feedback-text: var(--text, #18181b);
+    --feedback-muted: var(--text2, #71717a);
+    --feedback-line: var(--line, #e4e4e7);
+    --feedback-accent: var(--accent, #3f3f46);
+    --feedback-accent-fill: var(--accent-fill, #27272a);
+    --feedback-on-accent: var(--on-accent, #fff);
+    --feedback-danger: var(--danger, #b91c1c);
+    --feedback-ok: var(--ok, #15803d);
+    --feedback-radius: var(--r-md, 12px);
+    color: var(--feedback-text);
+    display: grid;
+    gap: 1.5rem;
+}
+
+:where(.feedback-panel) :where(h1, h2, h3) {
+    margin: 0 0 0.5rem;
+    line-height: 1.25;
+}
+
+:where(.feedback-panel) :where(h1) { font-size: 1.5rem; }
+:where(.feedback-panel) :where(h2) { font-size: 1.2rem; }
+:where(.feedback-panel) :where(h3) { font-size: 1.05rem; }
+
+:where(.feedback-panel) :where(p) { margin: 0 0 0.75rem; }
+
+:where(.feedback-nav) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--feedback-line, #e4e4e7);
+}
+
+:where(.feedback-nav) :where(a) {
+    color: var(--feedback-muted, #71717a);
+    text-decoration: none;
+}
+
+:where(.feedback-nav) :where(a[aria-current="page"]) {
+    color: var(--feedback-text, #18181b);
+    font-weight: 600;
+}
+
+:where(.feedback-card) {
+    background: var(--feedback-card, #fff);
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: var(--feedback-radius, 12px);
+    padding: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+:where(.feedback-muted) { color: var(--feedback-muted, #71717a); }
+
+:where(.feedback-notice) {
+    border: 1px solid var(--feedback-accent, #3f3f46);
+    border-radius: var(--feedback-radius, 12px);
+    padding: 0.9rem 1rem;
+    background: var(--feedback-fill, #f4f4f5);
+}
+
+:where(.feedback-notice.feedback-danger),
+:where(.feedback-error) {
+    border-color: var(--feedback-danger, #b91c1c);
+    color: var(--feedback-danger, #b91c1c);
+}
+
+:where(.feedback-notice.feedback-ok) {
+    border-color: var(--feedback-ok, #15803d);
+}
+
+:where(.feedback-badge) {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--feedback-fill, #f4f4f5);
+    color: var(--feedback-muted, #71717a);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+:where(.feedback-badge.feedback-ok) { color: var(--feedback-ok, #15803d); }
+:where(.feedback-badge.feedback-danger) { color: var(--feedback-danger, #b91c1c); }
+:where(.feedback-badge.feedback-warn) { color: #a16207; }
+
+:where(.feedback-panel) :where(button, .feedback-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: 0.6rem;
+    background: var(--feedback-card, #fff);
+    color: var(--feedback-text, #18181b);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+:where(.feedback-panel) :where(button.feedback-primary, .feedback-button.feedback-primary) {
+    background: var(--feedback-accent-fill, #27272a);
+    border-color: transparent;
+    color: var(--feedback-on-accent, #fff);
+}
+
+:where(.feedback-panel) :where(button.feedback-danger, .feedback-button.feedback-danger) {
+    color: var(--feedback-danger, #b91c1c);
+}
+
+:where(.feedback-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+:where(.feedback-panel) :where(label) {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 600;
+}
+
+:where(.feedback-panel) :where(input, textarea) {
+    width: 100%;
+    font: inherit;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: 0.6rem;
+    background: var(--feedback-bg, #fff);
+    color: inherit;
+}
+
+:where(.feedback-metrics) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+}
+
+:where(.feedback-metric) {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: var(--feedback-radius, 12px);
+    color: inherit;
+    text-decoration: none;
+}
+
+:where(.feedback-metric) :where(strong) { font-size: 1.5rem; }
+
+:where(.feedback-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: var(--feedback-radius, 12px);
+}
+
+:where(.feedback-list) :where(li + li) { border-top: 1px solid var(--feedback-line, #e4e4e7); }
+
+:where(.feedback-list) :where(a) {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+:where(.feedback-row) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+:where(.feedback-dl) {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+:where(.feedback-dl) :where(div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+:where(.feedback-thread) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+:where(.feedback-message) {
+    border: 1px solid var(--feedback-line, #e4e4e7);
+    border-radius: var(--feedback-radius, 12px);
+    padding: 1rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+:where(.feedback-message.feedback-in) { background: var(--feedback-fill, #f4f4f5); margin-right: 1.5rem; }
+:where(.feedback-message.feedback-out) { margin-left: 1.5rem; }
+
+:where(.feedback-text) { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+:where(.feedback-pagination) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+}
+
+:where(.feedback-filters) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+:where(.feedback-table) { width: 100%; border-collapse: collapse; }
+:where(.feedback-table) :where(th, td) { padding: 0.25rem 0.5rem; text-align: start; }
+:where(.feedback-table) :where(td) { text-align: end; }

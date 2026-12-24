@@ -27,6 +27,7 @@ use Andremellow\Feedback\Livewire\TemplateEditor;
 use Andremellow\Feedback\Livewire\Templates;
 use Andremellow\Feedback\Models\AccessToken;
 use Andremellow\Feedback\Support\FeedbackAccess;
+use Andremellow\Feedback\Support\PanelStyles;
 use Andremellow\Feedback\Support\UnsubscribeLink;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
@@ -40,6 +41,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
@@ -78,6 +80,9 @@ class FeedbackServiceProvider extends ServiceProvider
 
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'feedback');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'feedback');
+        View::composer('feedback::panel.styles', function ($view): void {
+            $view->with('sheets', $this->app->make(PanelStyles::class)->sheets());
+        });
         // The assistant has a guard of its own, so a token never becomes the person of a session.
         $this->app->make('config')->set('auth.guards.'.AuthenticateToken::GUARD, ['driver' => AuthenticateToken::GUARD]);
         Auth::viaRequest(AuthenticateToken::GUARD, fn (): null => null);
