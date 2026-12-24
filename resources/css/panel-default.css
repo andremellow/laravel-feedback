@@ -186,12 +186,20 @@
     text-decoration: none;
 }
 
+/* Empty rows have no link, so they need the same inset as the links. */
+:where(.feedback-list) :where(li.feedback-muted) { padding: 1rem; }
+
 :where(.feedback-row) {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 1rem;
 }
+
+/* Closed <details> keep a collapsed box, but some browsers still paint the
+   hidden content. Those boxes then spill out of a grid card. display:none
+   on the closed children removes the boxes, so nothing leaks. */
+.feedback-panel details:not([open]) > :not(summary) { display: none; }
 
 :where(.feedback-dl) {
     display: grid;

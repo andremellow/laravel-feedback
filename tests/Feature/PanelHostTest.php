@@ -60,6 +60,17 @@ it('renders inside the layout of the app and keeps the default look', function (
         ->assertSee('.feedback-panel', false);
 });
 
+it('keeps empty list rows padded and closed disclosures from spilling out', function () {
+    $css = $this->get(route('feedback.assets.panel'))
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/css; charset=UTF-8')
+        ->getContent();
+
+    expect($css)
+        ->toContain(':where(.feedback-list) :where(li.feedback-muted) { padding: 1rem; }')
+        ->toContain('.feedback-panel details:not([open]) > :not(summary) { display: none; }');
+});
+
 it('loads a host override after the default look', function () {
     $this->actingAs(administrator());
     $override = public_path(PanelStyles::OVERRIDE_PUBLIC_PATH);
