@@ -16,11 +16,15 @@
                     <input wire:model="form.locale" autocapitalize="none" autocomplete="off">
                     <span class="feedback-muted">{{ __('feedback::panel.templates.locale_text') }}</span>
                 </label>
+                @include('feedback::panel.error', ['name' => 'locale'])
+                @include('feedback::panel.error', ['name' => 'form.locale'])
             </div>
             <label>
                 {{ __('feedback::panel.templates.purpose') }}
                 <input wire:model="form.purpose">
             </label>
+            @include('feedback::panel.error', ['name' => 'purpose'])
+            @include('feedback::panel.error', ['name' => 'form.purpose'])
         @else
             <div class="feedback-row">
                 <span>{{ $template->key }}</span>

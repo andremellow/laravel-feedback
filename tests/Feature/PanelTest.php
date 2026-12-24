@@ -335,6 +335,22 @@ it('refuses a text that cannot be used, next to its field', function () {
     $page->set('form.key', 'welcome')->set('form.subject', 'Oi')->set('form.body', 'No link')->call('publish')->assertHasErrors('body')->assertSee('Include {unsubscribe_url}');
 });
 
+it('shows locale and purpose errors next to their fields', function (array $input, string $field, string $message) {
+    $this->actingAs(administrator());
+    Livewire::test(TemplateEditor::class)
+        ->set('form.key', 'welcome')
+        ->set('form.subject', 'Oi')
+        ->set('form.locale', $input['locale'] ?? 'pt')
+        ->set('form.purpose', $input['purpose'] ?? '')
+        ->call('save')
+        ->assertHasErrors($field)
+        ->assertSee($message);
+})->with([
+    'empty language' => [['locale' => ''], 'form.locale', 'The locale field is required.'],
+    'strange language' => [['locale' => 'pt BR'], 'form.locale', 'The locale field format is invalid.'],
+    'long purpose' => [['purpose' => str_repeat('a', 256)], 'form.purpose', 'The purpose field must not be greater than 255 characters.'],
+]);
+
 it('does not write over a text that already exists', function () {
     publishedTemplate();
     $this->actingAs(administrator());
