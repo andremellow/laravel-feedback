@@ -1,6 +1,7 @@
 <?php
 
 use Andremellow\Feedback\Http\Controllers\MailWebhookController;
+use Andremellow\Feedback\Http\Controllers\PanelStylesheetController;
 use Andremellow\Feedback\Http\Controllers\UnsubscribeController;
 use Andremellow\Feedback\Http\Middleware\AuthenticateToken;
 use Andremellow\Feedback\Http\Middleware\ProtectPanel;
@@ -37,6 +38,8 @@ if (config('feedback.mcp.enabled')) {
 }
 
 if (config('feedback.panel.enabled')) {
+    Route::get('feedback/assets/panel.css', PanelStylesheetController::class)->name('feedback.assets.panel');
+
     Route::middleware([...Arr::wrap(config('feedback.panel.middleware')), ProtectPanel::class])
         ->prefix(trim((string) config('feedback.panel.prefix'), '/'))
         ->name('feedback.panel.')

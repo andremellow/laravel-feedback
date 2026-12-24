@@ -1,48 +1,63 @@
-<div class="space-y-6">
+<div class="feedback-panel">
     @include('feedback::panel.header')
 
-    <form wire:submit="save" class="space-y-6">
+    <form wire:submit="save" class="feedback-panel">
         @if ($template === null)
-            <div class="grid gap-4 sm:grid-cols-2">
-                <div>
-                    <flux:input wire:model="form.key" :label="__('feedback::panel.templates.key')" :description="__('feedback::panel.templates.key_text')" autocapitalize="none" autocomplete="off" />
-                    <flux:error name="key" />
-                </div>
-                <flux:input wire:model="form.locale" :label="__('feedback::panel.templates.locale')" :description="__('feedback::panel.templates.locale_text')" autocapitalize="none" autocomplete="off" />
+            <div class="feedback-row">
+                <label>
+                    {{ __('feedback::panel.templates.key') }}
+                    <input wire:model="form.key" autocapitalize="none" autocomplete="off">
+                    <span class="feedback-muted">{{ __('feedback::panel.templates.key_text') }}</span>
+                </label>
+                @include('feedback::panel.error', ['name' => 'key'])
+                @include('feedback::panel.error', ['name' => 'form.key'])
+                <label>
+                    {{ __('feedback::panel.templates.locale') }}
+                    <input wire:model="form.locale" autocapitalize="none" autocomplete="off">
+                    <span class="feedback-muted">{{ __('feedback::panel.templates.locale_text') }}</span>
+                </label>
             </div>
-            <flux:input wire:model="form.purpose" :label="__('feedback::panel.templates.purpose')" />
+            <label>
+                {{ __('feedback::panel.templates.purpose') }}
+                <input wire:model="form.purpose">
+            </label>
         @else
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="font-medium">{{ $template->key }}</span>
-                <flux:badge size="sm">{{ $template->locale }}</flux:badge>
-                @if ($template->publishedVersion)<flux:badge size="sm" color="green">{{ __('feedback::panel.templates.in_use', ['version' => $template->publishedVersion->version]) }}</flux:badge>@endif
-                @if ($template->draftVersion)<flux:badge size="sm" color="yellow">{{ __('feedback::panel.templates.draft') }}</flux:badge>@endif
+            <div class="feedback-row">
+                <span>{{ $template->key }}</span>
+                <span class="feedback-badge">{{ $template->locale }}</span>
+                @if ($template->publishedVersion)<span class="feedback-badge feedback-ok">{{ __('feedback::panel.templates.in_use', ['version' => $template->publishedVersion->version]) }}</span>@endif
+                @if ($template->draftVersion)<span class="feedback-badge feedback-warn">{{ __('feedback::panel.templates.draft') }}</span>@endif
             </div>
             @if ($template->publishedVersion)
-                <flux:text>{{ __('feedback::panel.templates.fixed') }}</flux:text>
+                <p class="feedback-muted">{{ __('feedback::panel.templates.fixed') }}</p>
             @endif
         @endif
 
-        <div>
-            <flux:input wire:model.live.debounce.500ms="form.subject" :label="__('feedback::panel.templates.subject')" />
-            <flux:error name="subject" />
-        </div>
-        <div>
-            <flux:textarea wire:model.live.debounce.500ms="form.body" :label="__('feedback::panel.templates.body')" :description="__('feedback::panel.templates.body_text', ['marker' => $marker])" rows="12" />
-            <flux:error name="body" />
-        </div>
+        <label>
+            {{ __('feedback::panel.templates.subject') }}
+            <input wire:model.live.debounce.500ms="form.subject">
+        </label>
+        @include('feedback::panel.error', ['name' => 'subject'])
+        @include('feedback::panel.error', ['name' => 'form.subject'])
+        <label>
+            {{ __('feedback::panel.templates.body') }}
+            <textarea wire:model.live.debounce.500ms="form.body" rows="12"></textarea>
+            <span class="feedback-muted">{{ __('feedback::panel.templates.body_text', ['marker' => $marker]) }}</span>
+        </label>
+        @include('feedback::panel.error', ['name' => 'body'])
+        @include('feedback::panel.error', ['name' => 'form.body'])
 
-        <flux:card class="space-y-2">
-            <flux:heading level="2">{{ __('feedback::panel.templates.preview') }}</flux:heading>
-            <p class="font-medium wrap-anywhere">{{ $form->subject ?: __('feedback::panel.templates.no_subject') }}</p>
-            <p class="text-sm whitespace-pre-wrap wrap-anywhere">{{ $preview }}</p>
-        </flux:card>
+        <section class="feedback-card">
+            <h2>{{ __('feedback::panel.templates.preview') }}</h2>
+            <p>{{ $form->subject ?: __('feedback::panel.templates.no_subject') }}</p>
+            <p class="feedback-text">{{ $preview }}</p>
+        </section>
 
-        <flux:error name="test" />
-        <div class="flex flex-col gap-3 sm:flex-row">
-            <flux:button type="submit">{{ __('feedback::panel.templates.save') }}</flux:button>
-            <flux:button wire:click="test">{{ __('feedback::panel.templates.test') }}</flux:button>
-            <flux:button wire:click="publish" wire:confirm="{{ __('feedback::panel.templates.publish_confirm') }}" variant="primary">{{ __('feedback::panel.templates.publish') }}</flux:button>
+        @include('feedback::panel.error', ['name' => 'test'])
+        <div class="feedback-actions">
+            <button type="submit">{{ __('feedback::panel.templates.save') }}</button>
+            <button type="button" wire:click="test">{{ __('feedback::panel.templates.test') }}</button>
+            <button type="button" class="feedback-primary" wire:click="publish" wire:confirm="{{ __('feedback::panel.templates.publish_confirm') }}">{{ __('feedback::panel.templates.publish') }}</button>
         </div>
     </form>
 </div>

@@ -3,6 +3,7 @@
 namespace Andremellow\Feedback\Livewire;
 
 use Andremellow\Feedback\Enums\FeedbackAbility;
+use Andremellow\Feedback\Support\PanelNavigation;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Gate;
@@ -13,14 +14,17 @@ abstract class PanelComponent extends Component
 {
     private Config $config;
 
+    private PanelNavigation $navigation;
+
     private ?string $notice = null;
 
     abstract protected function ability(): FeedbackAbility;
 
-    public function boot(Config $config): void
+    public function boot(Config $config, PanelNavigation $navigation): void
     {
         Gate::authorize($this->ability());
         $this->config = $config;
+        $this->navigation = $navigation;
     }
 
     /** Shown once, in the answer to the action that just ran. */
@@ -37,6 +41,8 @@ abstract class PanelComponent extends Component
             'title' => $title,
             'notice' => $this->notice ?? session('feedback.notice'),
             'timezone' => (string) $this->config->get('feedback.timezone'),
+            'embedded' => $this->navigation->embedded(),
+            'panelItems' => $this->navigation->items(),
         ])->layout((string) ($this->config->get('feedback.panel.layout') ?? 'feedback::layouts.panel'), ['title' => $title]);
     }
 }
