@@ -189,6 +189,29 @@ php artisan queue:work --queue=default,feedback
 4. Update the privacy policy of the app.
 5. Turn sending on.
 
+## Approvals on your iPhone (odkey)
+
+Optional. With it on, publishing a text and turning sending on wait until the administrator approves
+them on their iPhone, in the odkey app. A leaked password is not enough to change what people receive.
+
+1. Install odkey in the app, once (every package in the app shares it): see `odkey/laravel`.
+   ```bash
+   php artisan odkey:install
+   ```
+2. Turn it on: `FEEDBACK_ODKEY_ENABLED=true`.
+3. Link the iPhone in the panel, under Security, right after signing in.
+
+If the app already has its own screen to link the iPhone (`<x-odkey::devices />`), hide this one:
+
+```php
+'odkey' => ['pairing_ui' => false],
+```
+
+The actions that wait are in `feedback.odkey.actions`: `template.publish` and `sending.on` by default;
+add `sending.off` to guard turning it off too (left out so stopping is never held up). The iPhone shows
+"Publish the text "welcome" (pt)"; an approval works once, for that text, within `feedback.odkey.ttl`
+seconds.
+
 ## Assistants
 
 The package never starts a first contact by itself. An assistant calls the MCP at `POST /feedback/mcp`, with a token in the `Authorization: Bearer` header.

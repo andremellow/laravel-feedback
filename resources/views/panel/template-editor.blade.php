@@ -58,10 +58,11 @@
         </section>
 
         @include('feedback::panel.error', ['name' => 'test'])
+        @include('feedback::panel.odkey')
         <div class="feedback-actions">
             <button type="submit">{{ __('feedback::panel.templates.save') }}</button>
             <button type="button" wire:click="test">{{ __('feedback::panel.templates.test') }}</button>
-            <button type="button" class="feedback-primary" wire:click="publish" wire:confirm="{{ __('feedback::panel.templates.publish_confirm') }}">{{ __('feedback::panel.templates.publish') }}</button>
+            <button type="button" class="feedback-primary" wire:click="publish" @disabled($this->odkeyApproval) wire:confirm="{{ __('feedback::panel.templates.publish_confirm') }}">{{ __('feedback::panel.templates.publish') }}</button>
         </div>
     </form>
 </div>

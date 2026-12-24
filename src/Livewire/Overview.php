@@ -4,8 +4,10 @@ namespace Andremellow\Feedback\Livewire;
 
 use Andremellow\Feedback\Actions\SetSending;
 use Andremellow\Feedback\Enums\FeedbackAbility;
+use Andremellow\Feedback\Livewire\Concerns\WaitsForOdkey;
 use Andremellow\Feedback\Services\AccessTokenService;
 use Andremellow\Feedback\Services\AuditService;
+use Andremellow\Feedback\Services\OdkeyService;
 use Andremellow\Feedback\Services\SegmentService;
 use Andremellow\Feedback\Support\FeedbackOverview;
 use Andremellow\Feedback\Support\FeedbackReport;
@@ -16,6 +18,7 @@ use Livewire\WithPagination;
 
 final class Overview extends PanelComponent
 {
+    use WaitsForOdkey;
     use WithPagination;
 
     protected function ability(): FeedbackAbility
@@ -23,14 +26,24 @@ final class Overview extends PanelComponent
         return FeedbackAbility::Sending;
     }
 
-    public function turnOn(SetSending $sending): void
+    /** Turning sending on starts emailing people, so the administrator's iPhone approves it. */
+    public function turnOn(SetSending $sending, OdkeyService $odkey): void
     {
+        if (! $this->approved($odkey, 'sending.on', ['sending' => true], __('feedback::panel.odkey.sending_on'), 'turnOn')) {
+            return;
+        }
+
         $sending->handle(true);
         $this->notice(__('feedback::panel.sending.turned_on'));
     }
 
-    public function turnOff(SetSending $sending): void
+    /** Off by default in feedback.odkey.actions, so stopping is never held up by the iPhone. */
+    public function turnOff(SetSending $sending, OdkeyService $odkey): void
     {
+        if (! $this->approved($odkey, 'sending.off', ['sending' => false], __('feedback::panel.odkey.sending_off'), 'turnOff')) {
+            return;
+        }
+
         $sending->handle(false);
         $this->notice(__('feedback::panel.sending.turned_off'));
     }

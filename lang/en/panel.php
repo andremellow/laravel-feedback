@@ -9,6 +9,7 @@ return [
         'conversations' => 'Conversations',
         'approvals' => 'Approvals',
         'templates' => 'Texts',
+        'security' => 'Security',
     ],
     'pagination' => [
         'label' => 'Pagination',
@@ -273,5 +274,21 @@ return [
         'monthly_quota_exceeded' => 'the monthly quota of the provider ended',
         'rejected' => 'the text was rejected',
         'closed' => 'the conversation was closed',
+    ],
+    'security' => [
+        'title' => 'Security',
+        'iphone' => 'Your iPhone',
+        'iphone_text' => 'Publishing a text and turning sending on wait for your approval on this iPhone, in the odkey app. Link it right after you sign in.',
+    ],
+    'odkey' => [
+        'waiting' => 'Approve on your iPhone',
+        'waiting_text' => 'Open the odkey request on your iPhone. This runs as soon as you approve.',
+        'cancel' => 'Cancel',
+        'denied' => 'Not approved on the iPhone. Nothing changed.',
+        'expired' => 'The approval expired. Nothing changed: try again.',
+        'no_device' => 'Link your iPhone first: this action needs its approval.',
+        'publish' => 'Publish the text ":key" (:locale)',
+        'sending_on' => 'Turn on sending feedback emails',
+        'sending_off' => 'Turn off sending feedback emails',
     ],
 ];

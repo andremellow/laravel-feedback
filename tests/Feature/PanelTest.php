@@ -613,5 +613,5 @@ it('finds every word the panel asks for', function () {
     $files = [...glob(__DIR__.'/../../resources/views/{panel,layouts}/*.php', GLOB_BRACE), ...glob(__DIR__.'/../../src/{Livewire,Actions,Support}/*.php', GLOB_BRACE)];
     preg_match_all('/feedback::panel\.([a-z_.]+[a-z_])(?=[\'"])/', implode('', array_map(file_get_contents(...), $files)), $keys);
 
-    expect(array_diff(array_unique($keys[1]), array_keys(words('en')), ['header', 'error', 'pagination', 'styles']))->toBe([])->and(count($keys[1]))->toBeGreaterThan(100);
+    expect(array_diff(array_unique($keys[1]), array_keys(words('en')), ['header', 'error', 'pagination', 'styles', 'odkey']))->toBe([])->and(count($keys[1]))->toBeGreaterThan(100);
 });

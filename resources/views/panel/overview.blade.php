@@ -17,11 +17,12 @@
             @if ($overview['sending_enabled'])
                 <button type="button" class="feedback-danger" wire:click="turnOff">{{ __('feedback::panel.sending.turn_off') }}</button>
             @else
-                <button type="button" class="feedback-primary" wire:click="turnOn" wire:confirm="{{ __('feedback::panel.sending.turn_on_confirm') }}">{{ __('feedback::panel.sending.turn_on') }}</button>
+                <button type="button" class="feedback-primary" wire:click="turnOn" @disabled($this->odkeyApproval) wire:confirm="{{ __('feedback::panel.sending.turn_on_confirm') }}">{{ __('feedback::panel.sending.turn_on') }}</button>
             @endif
         </div>
         <p>{{ __($overview['sending_enabled'] ? 'feedback::panel.sending.on_text' : 'feedback::panel.sending.off_text') }}</p>
         @include('feedback::panel.error', ['name' => 'sending'])
+        @include('feedback::panel.odkey')
 
         @if ($missing !== [])
             <p>{{ __('feedback::panel.sending.missing', ['keys' => implode(', ', $missing)]) }}</p>

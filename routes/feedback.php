@@ -9,6 +9,7 @@ use Andremellow\Feedback\Livewire\Approvals;
 use Andremellow\Feedback\Livewire\ConversationPage;
 use Andremellow\Feedback\Livewire\Conversations;
 use Andremellow\Feedback\Livewire\Overview;
+use Andremellow\Feedback\Livewire\Security;
 use Andremellow\Feedback\Livewire\TemplateEditor;
 use Andremellow\Feedback\Livewire\Templates;
 use Andremellow\Feedback\Mcp\FeedbackServer;
@@ -51,5 +52,9 @@ if (config('feedback.panel.enabled')) {
             Route::livewire('/approvals', Approvals::class)->name('approvals');
             Route::livewire('/conversations', Conversations::class)->name('conversations');
             Route::livewire('/conversations/{conversation}', ConversationPage::class)->whereUlid('conversation')->name('conversation');
+
+            if (config('feedback.odkey.enabled') && config('feedback.odkey.pairing_ui')) {
+                Route::livewire('/security', Security::class)->name('security');
+            }
         });
 }

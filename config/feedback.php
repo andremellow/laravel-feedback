@@ -112,4 +112,18 @@ return [
 
     /* Secret of the unsubscribe links. Never change it: links already sent would stop working. */
     'unsubscribe_key' => env('FEEDBACK_UNSUBSCRIBE_KEY'),
+
+    /*
+     * Approvals on the administrator's iPhone (odkey/laravel). The app installs odkey once
+     * (php artisan odkey:install); this package uses that identity.
+     */
+    'odkey' => [
+        'enabled' => (bool) env('FEEDBACK_ODKEY_ENABLED', false),
+        /* Actions that wait for the iPhone: template.publish, sending.on, sending.off. */
+        'actions' => ['template.publish', 'sending.on'],
+        /* Seconds an approval may be used for, once. */
+        'ttl' => 300,
+        /* Show the panel screen to link an iPhone. Off when the app already has one. */
+        'pairing_ui' => true,
+    ],
 ];
